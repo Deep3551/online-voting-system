@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Join VotingHub - Start Voting Instantly{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card glassmorphism">
+        <div class="auth-header">
+            <i class="fas fa-vote-yea" style="font-size: 5rem; color: #FFD700;"></i>
+            <h2>Join Now</h2>
+            <p>Sign up in 30 seconds and start voting instantly</p>
+        </div>
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" name="full_name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> Phone (Optional)</label>
+                <input type="tel" name="phone" placeholder="1234567890">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" name="password" placeholder="Minimum 6 characters" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-login-effect">
+                <i class="fas fa-sign-in-alt"></i>
+                <span class="btn-text">LOGIN & START VOTING</span>
+                <span class="btn-icon"><i class="fas fa-vote-yea"></i></span>
+            </button>
+        </form>
+        <div class="auth-footer">
+            <p>Already have account? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

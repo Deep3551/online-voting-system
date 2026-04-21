@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - VotingHub{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <div class="container">
+        <h1><i class="fas fa-vote-yea"></i> Cast Your Vote</h1>
+        <p>Welcome, {{ session.full_name }}! Choose your candidate wisely.</p>
+        {% if session.has_voted %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> You have already voted! <a href="{{ url_for('results') }}">View Results</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="voting-section">
+    <div class="container">
+        <div class="candidates-grid">
+            {% for candidate in candidates %}
+            <div class="candidate-card glassmorphism hover-lift fade-in-up" style="animation-delay: {{ loop.index * 0.1 }}s">
+                <div class="candidate-symbol">
+                 <img src="/static/{{ candidate[3] }}" width="120">
+                </div>
+                <div class="candidate-info">
+                    <h3>{{ candidate[2] }}</h3>
+                    <p class="party-name">{{ candidate[1] }}</p>
+                </div>
+                {% if not session.has_voted %}
+                <a href="{{ url_for('vote', candidate_id=candidate[0]) }}" class="btn btn-vote">
+                    <i class="fas fa-vote-yea"></i> Cast Vote
+                </a>
+                {% else %}
+                <div class="voted-badge">
+                    <i class="fas fa-check"></i> Voted
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="live-results">
+    <div class="container">
+        <h3><i class="fas fa-chart-bar"></i> Live Results</h3>
+        <div id="results-chart"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let ctx = document.getElementById('results-chart')?.getContext('2d');
+if (ctx) {
+    fetch('/get_results')
+        .then(res => res.json())
+        .then(data => {
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.map(d => d[0]),
+                    datasets: [{
+                        data: data.map(d => d[3]),
+                        backgroundColor: ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        });
+}
+</script>
+{% endblock %}

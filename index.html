@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Home - VotingHub{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title fade-in-up">
+            <span class="gradient-text">Welcome to</span><br>
+            <span class="gradient-text-2">India's eVoting PORTAL</span>
+        </h1>
+        <p class="hero-subtitle fade-in-up delay-1">TrueVote is India's best online voting technology to manage elections online</p>
+        <div class="hero-buttons fade-in-up delay-2">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-user-plus"></i> Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline btn-lg">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+        </div>
+    </div>
+    <div class="hero-animation">
+        <div class="floating-card card-1"></div>
+        <div class="floating-card card-2"></div>
+        <div class="floating-card card-3"></div>
+    </div>
+</div>
+
+<div class="features-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose TrueVote?</h2>
+        <div class="features-grid">
+            <div class="feature-card fade-in-up">
+                <div class="feature-icon">
+                    <img src="{{ url_for('static', filename='secure.png') }}" 
+                     class="secure-img">
+                </div>
+                <h3>Secure Voting</h3>
+                <p>One vote per user</p>
+            </div>
+            <div class="feature-card fade-in-up delay-1">
+                <div class="feature-icon">
+                    <img src="{{ url_for('static', filename='result.png') }}" 
+                     class="result-img">
+                </div>
+                <h3>Instant Results</h3>
+                <p>Real-time vote counting & live updates</p>
+            </div>
+            <div class="feature-card fade-in-up delay-2">
+                <div class="feature-icon">
+                    <img src="{{ url_for('static', filename='mobile.png') }}" 
+                     class="mobile-img">
+                </div>
+                <h3>Mobile Friendly</h3>
+                <p>Vote from anywhere, anytime</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - TrueVote{% endblock %}
+
+{% block content %}
+
+<div class="container" style="margin-top: 70px;">
+
+    <!-- Heading -->
+    <h2 style="text-align:center; margin-bottom:70px;">
+        <i class="fas fa-user-shield"></i> Admin Panel
+    </h2>
+
+    <!-- Add Candidate Card -->
+    <div class="card">
+        <h3>Add New Candidate</h3>
+
+        <form method="POST" action="/add_candidate">
+            <div class="form-group">
+                <label>Party Name</label>
+                <input type="text" name="party" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Candidate Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Party Symbol (image name)</label>
+                <input type="text" name="symbol" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Add Candidate
+            </button>
+        </form>
+    </div>
+
+    <!-- Candidate List -->
+    <div class="card" style="margin-top:20px;">
+        <h3>All Candidates</h3>
+
+        <div class="candidate-list">
+
+            {% for c in candidates %}
+            <div class="candidate-card">
+
+                <img src="{{ url_for('static', filename=c[3]) }}" 
+                     alt="symbol" 
+                     style="width:60px; height:60px;">
+
+                <div class="candidate-info">
+                    <h4>{{ c[2] }}</h4>
+                    <p>{{ c[1] }}</p>
+                    <p><b>Votes:</b> {{ c[4] }}</p>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

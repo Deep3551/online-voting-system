@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Live Results - VotingHub{% endblock %}
+
+{% block content %}
+<!-- Hero Winner Section -->
+<section class="results-hero">
+    <div class="container">
+        {% if winner %}
+        <div class="winner-celebration">
+            <!-- Trophy Animation -->
+            <div class="trophy-animation">
+              <img src="/static/trophy.png" class="trophy-img">
+            </div>
+            
+            <!-- Winner Title -->
+            <h1 class="winner-title pulse-animation">
+                <img src="/static/crown.png" class="title-crown"> 
+                  ELECTION WINNER 
+                <img src="/static/crown.png" class="title-crown">
+                <br>
+                <span style="font-size: 0.5em; font-weight: 400; opacity: 0.95;">
+                    {{ winner[2] }}<br>
+                    <small>{{ winner[1] }}</small>
+                </span>
+            </h1>
+            
+            <!-- Winner Card -->
+            <div class="winner-card glassmorphism">
+                <div class="winner-symbol">
+                 <img src="/static/{{ winner[3] }}" class="party-logo">
+                </div>
+                <div class="vote-count" style="font-size: 3.5rem; font-weight: 900; color: #FFD700;">
+                    {{ winner[5] }} Votes
+                </div>
+                <p style="color: rgba(255,255,255,0.9); margin-top: 1.5rem; font-size: 1.2rem;">
+                    Leading with maximum votes!
+                </p>
+            </div>
+        </div>
+        {% else %}
+        <div style="text-align: center; padding: 4rem 2rem;">
+            <div style="font-size: 6rem; margin-bottom: 2rem; opacity: 0.8;">
+                🗳️
+            </div>
+            <h1 style="font-size: 3.5rem; color: white; margin-bottom: 1rem;">
+                No Votes Yet!
+            </h1>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.5rem;">
+                Be the first voter in this election
+            </p>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg" style="margin-top: 2rem;">
+                🗳️ Start Voting
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Complete Results Table -->
+<section class="results-section">
+    <div class="container">
+        <h2 style="text-align: center; margin: 4rem 0 3rem 0; color: white; font-size: 2.8rem;">
+            <i class="fas fa-chart-bar"></i> Complete Results
+        </h2>
+        
+        <div class="results-list">
+            {% for candidate in candidates %}
+            {% set total_votes = candidates[0][5] if candidates[0][5] > 0 else 1 %}
+            {% set percent = (candidate[5] / total_votes * 100)|round(1) %}
+            <div class="result-item glassmorphism hover-lift">
+                <!-- Rank -->
+                <div class="result-rank">
+                    <span style="font-size: 3rem; font-weight: 900; 
+                                 color: {{ '#FFD700' if loop.first else '#C0C0C0' if loop.index == 2 else '#CD7F32' if loop.index == 3 else 'white' }};">
+                        #{{ loop.index }}
+                    </span>
+                    {% if loop.first %}
+                     <img src="/static/crown.png" class="small-crown">
+                    {% endif %}
+                </div>
+                
+                <!-- Symbol -->
+                <div class="result-symbol">
+                 <img src="/static/{{ candidate[3] }}" class="party-logo">
+                </div>
+                
+                <!-- Candidate Info -->
+                <div class="result-info">
+                    <h3 style="color: white; margin-bottom: 0.5rem; font-size: 1.6rem;">
+                        {{ candidate[2] }}
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.85); font-weight: 500;">
+                        {{ candidate[1] }}
+                    </p>
+                </div>
+                
+                <!-- Votes & Progress -->
+                <div class="result-votes">
+                    <div class="vote-number" style="font-size: 2.5rem; font-weight: 900; color: white;">
+                        {{ candidate[5] }}
+                    </div>
+                    <div class="vote-bar" style="width: 250px; margin: 1rem 0;">
+                        <div class="vote-fill" 
+                             style="width: {{ percent }}%; 
+                                    background: linear-gradient(90deg, 
+                                        {{ '#4ECDC4' if loop.first else '#FF6B6B' if loop.index == 2 else '#FFA726' if loop.index == 3 else '#78909C' }} 0%, 
+                                        #2E8B57 100%);">
+                        </div>
+                    </div>
+                    <div style="color: rgba(255,255,255,0.9); font-weight: 600;">
+                        {{ percent }}%
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Action Buttons -->
+        <div style="text-align: center; margin: 4rem 0;">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                🗳️ Vote Again
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn btn-outline btn-lg" style="margin-left: 1.5rem;">
+                🚪 Logout
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
